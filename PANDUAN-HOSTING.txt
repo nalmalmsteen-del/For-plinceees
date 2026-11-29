@@ -1,0 +1,28 @@
+SWEET WISHES — PANDUAN PASANG DI WEB SENDIRI
+
+Satu-satunya file yang dibutuhkan: index.html (jangan ganti namanya).
+
+OPSI A — NETLIFY (paling cepat, tanpa akun GitHub)
+1. Buka app.netlify.com/drop lewat browser HP/komputer.
+2. Seret folder sweet-wishes (atau unggah index.html di folder).
+3. Netlify memberi alamat seperti nama-acak.netlify.app.
+4. Ganti nama di Site settings > Change site name.
+5. Domain sendiri: Domain management > Add a domain.
+
+OPSI B — GITHUB PAGES (gratis)
+1. Buat akun di github.com, lalu repository baru, misalnya sweet-wishes (Public).
+2. Klik Add file > Upload files, unggah index.html, lalu Commit.
+3. Buka Settings > Pages.
+4. Source: Deploy from a branch. Branch: main, folder: / (root). Simpan.
+5. Tunggu 1-2 menit. Alamatnya: https://USERNAME.github.io/sweet-wishes/
+6. Domain sendiri: isi kolom Custom domain di halaman yang sama, lalu arahkan DNS ke GitHub.
+
+SETELAH ONLINE
+- Buka alamat web kamu, buat ucapan, klik "Buat Link Ucapan". Link berisi alamat webmu, jadi bisa dibuka siapa saja.
+- Buat link dari alamat hasil hosting, bukan dari halaman pratinjau.
+- Jika foto disertakan, link bisa panjang. Pakai foto kecil/terkompres.
+
+CATATAN KEAMANAN
+- Data ucapan ada di dalam link (tidak ada database). PIN hanya kunci tampilan, bukan enkripsi. Jangan isi informasi rahasia.
+- Font dimuat dari Google Fonts; perlu internet saat dibuka.
+- Musik harus tautan langsung ke file MP3 yang bisa diakses publik.

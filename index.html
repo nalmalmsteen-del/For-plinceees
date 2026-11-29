@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe8f0"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Dancing+Script:wght@600&family=Pacifico&family=Playfair+Display:wght@500&family=Poppins:wght@400;500&display=swap"><title>Sweet Wishes — Greeting Maker</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--p:#ed79a4;--d:#b94c79;--ink:#71465a;--bg:#fff3f7;--line:#f3c7d8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#fff9fb,#ffe3ed 55%,#fff1f6);font-family:Arial,sans-serif;color:var(--ink);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}.cloud{position:absolute;color:white;opacity:.7;font-size:75px;animation:cloud 32s linear infinite}.cloud:nth-child(1){top:8%;left:-100px}.cloud:nth-child(2){top:60%;left:-130px;animation-duration:40s;font-size:100px}@keyframes cloud{to{transform:translateX(120vw)}}
+.wrap{position:relative;max-width:1000px;margin:auto;padding:18px;z-index:1}header{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 20px}.logo{font-family:Georgia,serif;font-size:23px;color:var(--d);font-weight:bold}.tag{border:1px solid var(--line);border-radius:25px;padding:9px 13px;background:#ffffffa8;color:var(--d);font-size:12px}
+.hero{text-align:center;padding:52px 14px 40px}.eyebrow{font-size:11px;letter-spacing:3px;color:#b47a91}.hero h1{font:normal clamp(40px,8vw,70px)/1.1 Georgia,serif;color:#cf5c8b;margin:16px 0}.hero p{max-width:580px;line-height:1.8;margin:0 auto 22px;color:#96677d}
+.btn{border:0;border-radius:28px;padding:13px 20px;background:linear-gradient(120deg,#f49abd,#d95d91);color:white;box-shadow:0 6px 17px #d95d9133}.btn.alt{background:white;color:var(--d);border:1px solid var(--line);box-shadow:none}.btn:active{transform:scale(.98)}
+.panel{background:#ffffffdf;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,4vw,30px);margin:18px 0;box-shadow:0 12px 35px #a94b7010}.hidden{display:none!important}h2{font:normal 27px Georgia,serif;color:#c65d88;margin:0 0 8px}.sub{font-size:13px;line-height:1.6;color:#a27689;margin:0 0 18px}
+.categories,.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0}.choice{background:#fff8fb;border:1px solid var(--line);border-radius:16px;padding:15px 9px;color:#965a75;text-align:center}.choice .emoji{display:block;font-size:29px;margin-bottom:8px}.choice.selected{border:2px solid var(--p);background:#fff0f6}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin:9px 0}.full{grid-column:1/-1}label{font-size:13px;color:#925b75}input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffafd;padding:12px;color:#70465a;outline:none}textarea{min-height:115px;resize:vertical;line-height:1.6}
+.theme{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff9fc;text-align:center;color:#975b76}.theme.selected{border:2px solid var(--p);background:#fff0f6}.theme b{display:block;font:22px Georgia,serif;margin-bottom:6px}
+.preview{border-radius:20px;padding:28px 18px;text-align:center;background:linear-gradient(140deg,#fff7fb,#ffe0eb);border:1px solid #f1c4d5}.preview img{width:145px;height:145px;object-fit:cover;border:5px solid white;border-radius:50%;box-shadow:0 5px 20px #b94c7922;margin-bottom:12px}.preview h3{font:normal 34px Georgia,serif;color:#cf5c8b;margin:12px}.preview p{white-space:pre-wrap;line-height:1.8;max-width:620px;margin:12px auto}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.note{background:#fff5f9;border-left:3px solid var(--p);padding:11px 13px;border-radius:8px;font-size:12px;line-height:1.6;color:#96647a}
+#receiverCard{text-align:center}.receiver-photo{max-width:220px;width:65%;aspect-ratio:1;object-fit:cover;border:6px solid white;border-radius:20px;margin:14px auto;box-shadow:0 7px 25px #b94c7922}#receivedMessage{white-space:pre-wrap;line-height:1.9;max-width:650px;margin:18px auto}
+.float{position:fixed;bottom:-35px;pointer-events:none;z-index:5;animation:rise 8s linear forwards}@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+#pinGate{max-width:420px;margin:45px auto;text-align:center}#pinEntry{text-align:center;letter-spacing:8px;font-size:22px;max-width:190px}
+footer{text-align:center;padding:25px;color:#ad7b91;font-size:12px}
+@media(max-width:620px){.categories,.themes{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding:13px}.hero{padding:34px 10px}}
+.fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0}.fontopt{border:1px solid var(--line);border-radius:15px;padding:14px 8px;background:#fff9fc;text-align:center;color:#975b76;font-size:12px}.fontopt.selected{border:2px solid var(--p);background:#fff0f6}.fontopt b{display:block;font-size:24px;font-weight:normal;margin-bottom:6px;line-height:1.2}
+.preview h3,#rTitle,#rTo{font-family:var(--ft,Georgia,serif)!important}.preview p,#receivedMessage,#rFrom,#pFrom,#pTo{font-family:var(--fb,Georgia,serif)!important}
+@media(max-width:620px){.fonts{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div class="sky"><div class="cloud">☁</div><div class="cloud">☁</div></div>
+<div class="wrap">
+<header><div class="logo">♡ Sweet Wishes</div><div class="tag">DIGITAL GREETING MAKER</div></header>
+<section id="home" class="hero"><div class="eyebrow">CREATE • PERSONALIZE • SHARE</div><h1>Make a wish.<br>Make it memorable.</h1><p>Buat halaman ucapan digital untuk orang spesial. Pilih momen, tentukan desain, tambahkan foto dan musik, lalu bagikan melalui satu tautan.</p><button class="btn" onclick="startMaker()">Buat Ucapan Sekarang ♡</button></section>
+<section id="maker" class="panel hidden">
+<h2>1. Pilih momen spesial</h2><p class="sub">Pilih jenis ucapan yang ingin kamu buat.</p>
+<div class="categories">
+<button class="choice selected" data-kind="birthday" onclick="pickKind(this)"><span class="emoji">🎂</span>Ulang Tahun</button>
+<button class="choice" data-kind="anniversary" onclick="pickKind(this)"><span class="emoji">🌷</span>Anniversary</button>
+<button class="choice" data-kind="love" onclick="pickKind(this)"><span class="emoji">💗</span>Pesan Cinta</button>
+<button class="choice" data-kind="apology" onclick="pickKind(this)"><span class="emoji">🕊️</span>Permintaan Maaf</button>
+<button class="choice" data-kind="graduation" onclick="pickKind(this)"><span class="emoji">🎓</span>Kelulusan</button>
+<button class="choice" data-kind="thanks" onclick="pickKind(this)"><span class="emoji">🌼</span>Terima Kasih</button>
+</div>
+<h2 style="margin-top:25px">2. Pilih tampilan</h2><p class="sub">Pilih gaya halaman ucapanmu.</p>
+<div class="themes">
+<button class="theme selected" data-theme="pink" onclick="pickTheme(this)"><b>♡ Pink Bloom</b>Pink lembut & manis</button>
+<button class="theme" data-theme="night" onclick="pickTheme(this)"><b>✦ Starry Night</b>Gelap & berbintang</button>
+<button class="theme" data-theme="cream" onclick="pickTheme(this)"><b>❀ Soft Cream</b>Minimalis & hangat</button>
+</div>
+<h2 style="margin-top:25px">3. Pilih gaya huruf</h2><p class="sub">Font ini dipakai pada judul dan pesan di halaman penerima.</p>
+<div class="fonts">
+<button class="fontopt selected" data-font="classic" onclick="pickFont(this)"><b style="font-family:'Playfair Display',Georgia,serif">Happy Day</b>Elegan</button>
+<button class="fontopt" data-font="script" onclick="pickFont(this)"><b style="font-family:'Dancing Script',cursive">Happy Day</b>Romantis</button>
+<button class="fontopt" data-font="fun" onclick="pickFont(this)"><b style="font-family:Pacifico,cursive">Happy Day</b>Ceria</button>
+<button class="fontopt" data-font="hand" onclick="pickFont(this)"><b style="font-family:Caveat,cursive">Happy Day</b>Tulisan Tangan</button>
+<button class="fontopt" data-font="modern" onclick="pickFont(this)"><b style="font-family:Poppins,Arial,sans-serif">Happy Day</b>Modern</button>
+</div>
+<h2 style="margin-top:25px">4. Personalisasi ucapan</h2><p class="sub">Isi detail yang akan tampil di halaman penerima.</p>
+<div class="fields">
+<div class="field"><label>Nama penerima</label><input id="to" placeholder="Nama penerima"></div>
+<div class="field"><label>Nama pengirim</label><input id="from" placeholder="Nama kamu"></div>
+<div class="field full"><label>Judul ucapan</label><input id="title" value="Happy Birthday!"></div>
+<div class="field full"><label>Pesan ucapan</label><textarea id="message" placeholder="Tulis pesan spesial di sini...">Selamat ulang tahun! Semoga hari-harimu dipenuhi kebahagiaan, kesehatan, dan hal-hal baik. Teruslah bersinar dan mengejar semua impianmu. ❤️</textarea></div>
+<div class="field"><label>Foto (opsional)</label><input type="file" id="photo" accept="image/*"></div>
+<div class="field"><label>PIN halaman (opsional, 4–8 angka)</label><input id="pin" inputmode="numeric" maxlength="8" placeholder="Contoh: 1234"></div>
+<div class="field full"><label>Link musik MP3 langsung (opsional)</label><input id="music" placeholder="https://alamat-file/lagu.mp3"></div>
+</div>
+<div class="note">Foto akan dikompres otomatis. Musik harus berupa tautan langsung ke file audio yang dapat diakses publik. PIN hanya pengunci tampilan, bukan perlindungan data yang kuat.</div>
+<div class="actions"><button class="btn" onclick="preview()">Lihat Pratinjau</button><button class="btn alt" onclick="resetForm()">Atur Ulang</button></div>
+</section>
+<section id="previewSection" class="panel hidden"><h2>5. Pratinjau halaman</h2><p class="sub">Periksa hasil ucapan sebelum membuat tautan.</p>
+<div class="preview"><img id="pPhoto" class="hidden" alt="Foto pilihan"><div style="font-size:25px">✧･ﾟ: *✧･ﾟ:* 💖</div><div id="pTo" class="sub">Untuk seseorang yang spesial</div><h3 id="pTitle"></h3><p id="pMessage"></p><div id="pFrom" class="sub"></div></div>
+<div class="actions"><button class="btn" onclick="createLink()">Buat Link Ucapan ♡</button><button class="btn alt" onclick="document.getElementById('maker').scrollIntoView({behavior:'smooth'})">Edit Ucapan</button></div>
+<div id="linkArea" class="hidden" style="margin-top:18px"><label>Link untuk dibagikan</label><input id="resultLink" readonly><div class="actions"><button class="btn" onclick="copyLink()">Salin Link</button><button class="btn alt" onclick="openResult()">Lihat Halaman Penerima</button></div><p class="sub" id="linkInfo" style="margin-top:10px"></p></div>
+</section>
+<section id="receiver" class="hidden"><div id="pinGate" class="panel"><h2>Halaman spesial untukmu ♡</h2><p class="sub">Masukkan PIN untuk melihat ucapan.</p><input id="pinEntry" maxlength="8" inputmode="numeric" placeholder="••••"><div class="actions" style="justify-content:center"><button class="btn" onclick="unlock()">Buka Halaman</button></div><p id="pinError" class="sub"></p></div>
+<div id="receiverCard" class="panel hidden"><div style="font-size:42px">🎀</div><div class="eyebrow">A SPECIAL MESSAGE FOR YOU</div><img id="rPhoto" class="receiver-photo hidden" alt="Foto kenangan"><h1 id="rTitle" style="font:normal clamp(36px,7vw,58px) Georgia,serif;color:#cf5c8b"></h1><h2 id="rTo"></h2><p id="receivedMessage"></p><p id="rFrom" class="sub"></p><div class="actions" style="justify-content:center"><button id="musicBtn" class="btn alt hidden" onclick="playMusic()">Putar Musik ♫</button></div></div></section>
+<footer>Made with ♡ — Sweet Wishes</footer></div>
+<script>
+let kind='birthday',theme='pink',font='classic',photoData='',data=null,audio=null;
+const FONTS={classic:["'Playfair Display',Georgia,serif","Georgia,serif"],script:["'Dancing Script',cursive","Poppins,Arial,sans-serif"],fun:["Pacifico,cursive","Poppins,Arial,sans-serif"],hand:["Caveat,cursive","Caveat,cursive"],modern:["Poppins,Arial,sans-serif","Poppins,Arial,sans-serif"]};
+const THB={pink:['linear-gradient(140deg,#fff7fb,#ffe0eb)',''],night:['linear-gradient(145deg,#28223d,#59415e)','#fff'],cream:['linear-gradient(145deg,#fffaf0,#f3e7d7)','']};
+function applyFont(k){const f=FONTS[k]||FONTS.classic,r=document.documentElement.style;r.setProperty('--ft',f[0]);r.setProperty('--fb',f[1]);r.setProperty('--fs',k==='hand'?'1.15em':'1em')}
+function pickFont(b){document.querySelectorAll('.fontopt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');font=b.dataset.font;preview()}
+const $=id=>document.getElementById(id);
+const titles={birthday:'Happy Birthday!',anniversary:'Happy Anniversary!',love:'A Little Message For You',apology:'A Message From My Heart',graduation:'Congratulations!',thanks:'Thank You So Much!'};
+function startMaker(){$('home').classList.add('hidden');$('maker').classList.remove('hidden');$('previewSection').classList.remove('hidden');window.scrollTo(0,0);preview()}
+function pickKind(b){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');kind=b.dataset.kind;$('title').value=titles[kind];preview()}
+function pickTheme(b){document.querySelectorAll('.theme').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');theme=b.dataset.theme;preview()}
+$('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=ev=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,650/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',.68);preview()};im.src=ev.target.result};reader.readAsDataURL(f)});
+function collect(){return{kind,theme,font,to:$('to').value.trim(),from:$('from').value.trim(),title:$('title').value.trim()||titles[kind],message:$('message').value.trim(),pin:$('pin').value.trim(),music:$('music').value.trim(),photo:photoData}}
+function preview(){let d=collect();applyFont(d.font);const pv=document.querySelector('.preview');pv.style.background=THB[d.theme][0];pv.style.color=THB[d.theme][1];$('pTo').textContent=d.to?'Untuk '+d.to:'Untuk seseorang yang spesial';$('pTitle').textContent=d.title;$('pMessage').textContent=d.message;$('pFrom').textContent=d.from?'Dari '+d.from:'';$('pPhoto').classList.toggle('hidden',!photoData);if(photoData)$('pPhoto').src=photoData;$('previewSection').classList.remove('hidden')}
+function encode(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
+function createLink(){data=collect();if(!data.to||!data.from||!data.message){alert('Lengkapi nama penerima, pengirim, dan pesan.');return}if(data.pin&&!/^\d{4,8}$/.test(data.pin)){alert('PIN harus 4–8 angka.');return}let url=location.href.split('#')[0]+'#greeting='+encode(data);$('resultLink').value=url;$('linkArea').classList.remove('hidden');$('linkInfo').textContent='Untuk dibagikan ke orang lain, unggah file website ini ke hosting terlebih dahulu. Data ucapan disimpan di tautan, bukan database.'}
+async function copyLink(){try{await navigator.clipboard.writeText($('resultLink').value);$('linkInfo').textContent='Link berhasil disalin.'}catch(e){$('resultLink').select();document.execCommand('copy');$('linkInfo').textContent='Pilih dan salin link tersebut.'}}
+function openResult(){window.open($('resultLink').value,'_blank')}
+function resetForm(){['to','from','pin','music'].forEach(x=>$(x).value='');$('title').value=titles[kind];$('message').value='';$('photo').value='';photoData='';$('linkArea').classList.add('hidden');preview()}
+function loadShared(){if(!location.hash.startsWith('#greeting='))return false;try{data=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(10)))))}catch(e){return false}
+$('home').classList.add('hidden');$('maker').classList.add('hidden');$('previewSection').classList.add('hidden');$('receiver').classList.remove('hidden');if(data.pin)$('pinGate').classList.remove('hidden');else showGreeting();return true}
+function unlock(){if($('pinEntry').value===data.pin){$('pinGate').classList.add('hidden');showGreeting()}else $('pinError').textContent='PIN tidak cocok. Coba lagi.'}
+function showGreeting(){let d=data;applyFont(d.font);$('receiverCard').classList.remove('hidden');$('rTitle').textContent=d.title;$('rTo').textContent='Untuk '+d.to;$('receivedMessage').textContent=d.message;$('rFrom').textContent='Dengan hangat, '+d.from;if(d.photo){$('rPhoto').src=d.photo;$('rPhoto').classList.remove('hidden')}if(d.music)$('musicBtn').classList.remove('hidden');if(d.theme==='night'){$('receiverCard').style.background='linear-gradient(145deg,#28223d,#59415e)';$('receiverCard').style.color='#fff'}else if(d.theme==='cream'){$('receiverCard').style.background='linear-gradient(145deg,#fffaf0,#f3e7d7)'}}
+function playMusic(){if(!data.music)return;if(!audio)audio=new Audio(data.music);audio.play().catch(()=>alert('Musik tidak dapat diputar. Periksa link MP3.'))}
+function heart(){let e=document.createElement('div');e.className='float';e.textContent=['♡','💗','💕','✧'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*20)+'px';e.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),11000)}setInterval(heart,900);
+if(!loadShared()){$('pTitle').textContent=titles.birthday;$('pMessage').textContent=$('message').value}
+</script></body></html>
